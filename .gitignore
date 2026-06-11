@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Model files
+*.safetensors
+
+# Logs
+*.log
+
+# Node
+node_modules/
+
+# VS Code
+.vscode/
+
+
+*.safetensors

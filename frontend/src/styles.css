@@ -1,0 +1,200 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Editorial-tech design system for Fake News Intelligence
+ * Warm ivory base, charcoal ink, vermilion + emerald accents.
+ * All colors in oklch.
+ */
+
+@theme inline {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Manrope", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ivory: var(--ivory);
+  --color-truth: var(--truth);
+  --color-truth-foreground: var(--truth-foreground);
+  --color-fake: var(--fake);
+  --color-fake-foreground: var(--fake-foreground);
+  --color-uncertain: var(--uncertain);
+  --color-uncertain-foreground: var(--uncertain-foreground);
+
+  --shadow-editorial: 0 1px 0 0 oklch(0.2 0.02 60 / 0.06), 0 24px 48px -24px oklch(0.2 0.02 60 / 0.18);
+  --shadow-glow-truth: 0 0 60px -12px oklch(0.7 0.16 165 / 0.55);
+  --shadow-glow-fake: 0 0 60px -12px oklch(0.65 0.22 30 / 0.55);
+
+  --animate-fade-in: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-20px) scale(1.05); }
+  66% { transform: translate(-20px,20px) scale(0.97); }
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Warm ivory base */
+  --background: oklch(0.985 0.012 85);
+  --foreground: oklch(0.18 0.02 60);
+  --ink: oklch(0.16 0.02 60);
+  --ivory: oklch(0.985 0.012 85);
+
+  --card: oklch(1 0.005 85);
+  --card-foreground: oklch(0.18 0.02 60);
+  --popover: oklch(1 0.005 85);
+  --popover-foreground: oklch(0.18 0.02 60);
+
+  /* Charcoal primary */
+  --primary: oklch(0.22 0.025 60);
+  --primary-foreground: oklch(0.985 0.012 85);
+
+  --secondary: oklch(0.94 0.015 80);
+  --secondary-foreground: oklch(0.22 0.025 60);
+
+  --muted: oklch(0.94 0.012 80);
+  --muted-foreground: oklch(0.48 0.02 65);
+
+  --accent: oklch(0.92 0.04 60);
+  --accent-foreground: oklch(0.22 0.025 60);
+
+  /* Vermilion destructive */
+  --destructive: oklch(0.62 0.22 30);
+  --destructive-foreground: oklch(0.985 0.012 85);
+
+  --border: oklch(0.88 0.015 75);
+  --input: oklch(0.9 0.012 75);
+  --ring: oklch(0.55 0.18 30);
+
+  /* Semantic verdict colors */
+  --truth: oklch(0.65 0.15 165);
+  --truth-foreground: oklch(0.16 0.04 165);
+  --fake: oklch(0.62 0.22 28);
+  --fake-foreground: oklch(0.985 0.012 85);
+  --uncertain: oklch(0.78 0.16 75);
+  --uncertain-foreground: oklch(0.22 0.06 75);
+
+  --chart-1: oklch(0.65 0.15 165);
+  --chart-2: oklch(0.62 0.22 28);
+  --chart-3: oklch(0.78 0.16 75);
+  --chart-4: oklch(0.5 0.12 240);
+  --chart-5: oklch(0.45 0.08 60);
+
+  --sidebar: oklch(0.985 0.012 85);
+  --sidebar-foreground: oklch(0.18 0.02 60);
+  --sidebar-primary: oklch(0.22 0.025 60);
+  --sidebar-primary-foreground: oklch(0.985 0.012 85);
+  --sidebar-accent: oklch(0.94 0.015 80);
+  --sidebar-accent-foreground: oklch(0.22 0.025 60);
+  --sidebar-border: oklch(0.88 0.015 75);
+  --sidebar-ring: oklch(0.55 0.18 30);
+}
+
+.dark {
+  --background: oklch(0.16 0.015 60);
+  --foreground: oklch(0.96 0.01 85);
+  --ink: oklch(0.96 0.01 85);
+  --ivory: oklch(0.18 0.015 60);
+  --card: oklch(0.21 0.018 60);
+  --card-foreground: oklch(0.96 0.01 85);
+  --popover: oklch(0.21 0.018 60);
+  --popover-foreground: oklch(0.96 0.01 85);
+  --primary: oklch(0.96 0.01 85);
+  --primary-foreground: oklch(0.18 0.015 60);
+  --secondary: oklch(0.26 0.02 60);
+  --secondary-foreground: oklch(0.96 0.01 85);
+  --muted: oklch(0.26 0.02 60);
+  --muted-foreground: oklch(0.72 0.02 70);
+  --accent: oklch(0.3 0.04 50);
+  --accent-foreground: oklch(0.96 0.01 85);
+  --destructive: oklch(0.65 0.22 30);
+  --destructive-foreground: oklch(0.96 0.01 85);
+  --border: oklch(0.3 0.02 60);
+  --input: oklch(0.3 0.02 60);
+  --ring: oklch(0.65 0.2 30);
+  --truth: oklch(0.7 0.16 165);
+  --fake: oklch(0.68 0.22 28);
+  --uncertain: oklch(0.82 0.16 75);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-body); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body { font-family: var(--font-body); }
+  .font-mono { font-family: var(--font-mono); }
+
+  .grain {
+    background-image: radial-gradient(oklch(0.2 0.02 60 / 0.06) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+    animation: blob 18s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .editorial-rule {
+    background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+    height: 1px;
+  }
+  .text-balance { text-wrap: balance; }
+}
